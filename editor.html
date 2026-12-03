@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ko" data-a3-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>adas3 에디터</title>
+<meta name="description" content="adas3 화면 에디터">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<script>try { if (localStorage.getItem('a3-theme') === 'light') document.documentElement.setAttribute('data-a3-theme', 'light'); } catch (e) {}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@800&text=3&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/fontawesome.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/solid.min.css">
+<link rel="stylesheet" href="adas3.css">
+<style>
+  html, body { height: 100%; }
+  body { margin: 0; overflow: hidden; background: var(--a3-bg); color: var(--a3-text); font: 500 14px/1.4 var(--a3-font); user-select: none; -webkit-user-select: none; }
+  .ed { display: grid; grid-template: 76px minmax(0, 1fr) / 272px minmax(0, 1fr) 308px; height: 100dvh; }
+
+  /* 편집기 겉은 작은 치수, 화면 안은 원래 치수 */
+  .ed-ui { --a3-h: 34px; --a3-r: 11px; --a3-ring: 4px; --a3-depth: 6px; }
+  .a3-real { --a3-h: 46px; --a3-r: 17px; --a3-ring: 6px; --a3-depth: 8px; color: var(--a3-text); font: 500 16px/1.5 var(--a3-font); }
+  .ed-ui .a3-btn { min-width: 0; padding-left: 13px; padding-right: 13px; gap: 7px; font-size: 14px; }
+  .ed-ui .a3-btn:not(.a3-btn--icon) { padding-top: calc(var(--a3-nudge) + 2px); }   /* 작은 글자는 1px 더 내려야 가운데 */
+  .ed-ui .a3-btn--icon { padding: 0; }
+  .ed-ui .a3-btn i { font-size: 13px; }
+  .ed-ui .a3-btn:not(.a3-btn--icon) i, .ed-ui .a3-btn:not(.a3-btn--icon) .a3-icon { margin-top: calc(-1 * var(--a3-nudge) - 2px); }
+  .ed-ui .a3-btn .a3-icon { font-size: 13px; }
+  .ed-ui .a3-btn--icon .a3-icon { font-size: 14px; }
+  .ed-ui .a3-label { gap: 2px; font-size: 14px; color: var(--a3-sub); white-space: nowrap; }
+  .ed-ui .a3-switch { zoom: .68; }
+  .ed-ui .a3-field { padding: 0 11px; box-shadow: inset 0 3px 0 var(--a3-slot-shade); }
+  .ed-ui .a3-field input { font-size: 14px; }
+  .ed-ui a3-segment { min-width: 0; }
+  .ed-ui a3-segment button { padding: calc(var(--a3-nudge) + 2px) 16px 0; font-size: 14px; }
+  .ed-ui .a3-select__trigger { padding-left: 11px; padding-right: 10px; }
+  .ed-ui .a3-select__trigger .a3-icon { font-size: 12px; }
+  .ed-ui .a3-select__panel { padding: 4px; border-width: 4px; border-radius: 18px; box-shadow: 0 6px 0 var(--a3-key-base); }
+  .ed-ui .a3-select__pill { left: 4px; right: 4px; top: 4px; height: 31px; border-width: 3px; border-radius: 11px; }
+  .ed-ui .a3-select__panel a3-option { height: 31px; padding-left: 10px; padding-right: 10px; border-radius: 11px; font-size: 14px; }
+
+  /* ───── 위 ───── */
+  .ed-top { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); align-items: center; gap: 12px; padding: 0 22px; }
+  .ed-top .a3-btn { margin-bottom: 0; }
+  .ed-top a3-segment { --a3-h: 29px; --a3-r: 10px; --_g: 3px; }   /* 옆 버튼과 같은 높이 */
+  .ed-top__l, .ed-top__r { display: flex; align-items: center; gap: 8px; }
+  .ed-top__r { justify-self: end; }
+  .ed-logo { display: block; width: 44px; margin-right: 10px; border-radius: 10px; }
+  .ed-logo svg { display: block; width: 100%; height: auto; }
+  .ed-zoom { min-width: 50px; padding: var(--a3-nudge) 0 0; border: 0; background: none; color: var(--a3-sub); font: 500 14px/1 var(--a3-font); font-variant-numeric: tabular-nums; text-align: center; cursor: pointer; }
+  .ed-zoom:hover { color: var(--a3-text); }
+  .ed-gap { width: 10px; }
+
+  /* ───── 왼쪽: 컴포넌트 ───── */
+  .ed-left, .ed-right { overflow-y: auto; scrollbar-width: none; transition: opacity .2s; }
+  .ed-left::-webkit-scrollbar, .ed-right::-webkit-scrollbar { display: none; }
+  .ed-left { padding: 0 16px 60px 22px; }
+  .pal h3 { margin: 22px 0 10px 4px; color: var(--a3-sub); font: 700 14px/1 var(--a3-font); }
+  .pal h3:first-child { margin-top: 6px; }
+  .pal__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tile { position: relative; display: flex; flex-direction: column; height: 104px; border-radius: 18px; background: var(--a3-card); color: var(--a3-sub); font: 500 12px/1 var(--a3-font); text-align: center; cursor: grab; touch-action: none; overflow: hidden; outline: 0; transition: color .15s, background-color .15s; }
+  .tile--wide { grid-column: span 2; }
+  .tile--tall { height: 158px; }
+  .tile:hover, .tile:focus-visible { color: var(--a3-text); background: color-mix(in srgb, var(--a3-card) 88%, var(--a3-text)); }
+  .tile__view { position: relative; flex: 1; pointer-events: none; }
+  .tile__in { position: absolute; left: 50%; top: 50%; display: flex; width: max-content; translate: -50% -50%; scale: var(--s, 1); }
+  .tile__name { padding: 0 6px 12px; }
+
+  /* ───── 가운데: 기기 ───── */
+  .ed-stage { position: relative; display: grid; place-items: center; overflow: auto; padding: 40px; border-radius: 40px 40px 0 0; background: var(--a3-card); scrollbar-width: thin; scrollbar-color: var(--a3-key-ring) transparent; }
+  .dev-box { position: relative; flex: none; }
+  .dev { position: absolute; left: 0; top: 0; box-sizing: content-box; border: 10px solid var(--a3-key-ring); border-radius: 58px; background: var(--a3-key-ring); transform-origin: 0 0; }
+  .dev--pc { border-radius: 28px; }
+  .dev__bar { display: none; align-items: center; gap: 9px; height: 38px; padding: 0 12px 6px; box-sizing: border-box; }
+  .dev--pc .dev__bar { display: flex; }
+  .dev__bar i { width: 13px; height: 13px; border-radius: 50%; background: var(--a3-card); }
+  .screen { position: relative; overflow: hidden; border-radius: 48px; background: var(--a3-bg); }
+  .dev--pc .screen { border-radius: 14px 14px 18px 18px; }
+  .layer { position: absolute; inset: 0; }
+  .layer:empty::after { content: '왼쪽에서 끌어다 놓습니다'; position: absolute; inset: 0; display: grid; place-items: center; color: var(--a3-muted); font: 500 16px/1 var(--a3-font); }
+  .it { position: absolute; display: flex; }
+  .screen:not(.is-live) .it { cursor: move; }
+  .screen:not(.is-live) .it > * { pointer-events: none; }
+  .ov { position: absolute; inset: 0; z-index: 50; pointer-events: none; }
+  .sel { position: absolute; box-shadow: 0 0 0 calc(2px / var(--z, 1)) var(--a3-accent); border-radius: calc(2px / var(--z, 1)); }
+  .sel i { position: absolute; width: calc(12px / var(--z, 1)); height: calc(12px / var(--z, 1)); margin: calc(-6px / var(--z, 1)); border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 0 calc(2px / var(--z, 1)) var(--a3-accent); pointer-events: auto; touch-action: none; }
+  .sel i[data-h="w"] { left: 0; top: 50%; cursor: ew-resize; }
+  .sel i[data-h="e"] { left: 100%; top: 50%; cursor: ew-resize; }
+  .sel i[data-h="n"] { left: 50%; top: 0; cursor: ns-resize; }
+  .sel i[data-h="s"] { left: 50%; top: 100%; cursor: ns-resize; }
+  .sel i[data-h="nw"] { left: 0; top: 0; cursor: nwse-resize; }
+  .sel i[data-h="se"] { left: 100%; top: 100%; cursor: nwse-resize; }
+  .sel i[data-h="ne"] { left: 100%; top: 0; cursor: nesw-resize; }
+  .sel i[data-h="sw"] { left: 0; top: 100%; cursor: nesw-resize; }
+  .guide { position: absolute; background: #FF5C8A; }
+  .guide--v { top: 0; bottom: 0; width: calc(1px / var(--z, 1)); }
+  .guide--h { left: 0; right: 0; height: calc(1px / var(--z, 1)); }
+  .ghost { position: fixed; z-index: 900; left: 0; top: 0; display: flex; transform-origin: 0 0; pointer-events: none; opacity: .9; }
+  .ghost > * { pointer-events: none; }
+  body.is-dragging, body.is-dragging * { cursor: grabbing !important; }
+
+  /* ───── 오른쪽: 속성 ───── */
+  .ed-right { padding: 0 22px 90px 16px; }
+  .pp h2 { margin: 6px 0 14px; font: 700 20px/1.2 var(--a3-font); }
+  .pp section + section { margin-top: 20px; }
+  .pr { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; color: var(--a3-sub); font-size: 13px; }
+  .pr > span { padding-top: var(--a3-nudge); }
+  .pr--stack { flex-direction: column; align-items: stretch; gap: 8px; min-height: 0; margin: 12px 0; }
+  .pr--stack:first-child { margin-top: 0; }
+  .pr--stack > span { display: flex; justify-content: space-between; }
+  .pr .a3-field { width: 100%; }
+  .pr a3-select { width: 148px; }
+  .pr a3-slider { width: 100%; }
+  .pg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pg .a3-field { width: 100%; gap: 7px; }
+  .pg .a3-field > span { flex: none; padding-top: calc(var(--a3-nudge) + 2px); color: var(--a3-muted); font-size: 12px; }
+  .pg .a3-field input { font-variant-numeric: tabular-nums; }
+  .icons, .acts { display: flex; gap: 6px; }
+  .icons { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
+  .icons .a3-btn { --a3-ring: 3px; --a3-r: 8px; width: auto; height: auto; aspect-ratio: 1; }
+  .icons .a3-btn .a3-icon, .icons .a3-btn i { font-size: 12px; }
+  .acts .a3-btn--icon { flex: 1; width: auto; }
+  .icons .a3-btn[aria-pressed="true"] { --_f: var(--a3-sel); --_r: var(--a3-sel-ring); --_i: var(--a3-on-sel); background: var(--a3-sel); }
+  .acts .a3-btn { margin-bottom: 0; }
+  .acts--fill .a3-btn { flex: 1; }
+  .al svg { display: block; width: 16px; height: 16px; fill: currentColor; }
+
+  .ed.is-live .ed-left, .ed.is-live .ed-right { opacity: .35; pointer-events: none; }
+
+  /* ───── 내보내기 ───── */
+  .a3-dialog.ed-export { width: min(760px, calc(100vw - 32px)); }
+  .ed-export pre { box-sizing: border-box; height: min(52vh, 460px); margin: 16px 0 0; padding: 14px 16px; overflow: auto; border-radius: 14px; background: var(--a3-slot); color: var(--a3-sub); font: 400 12px/1.6 ui-monospace, 'Cascadia Mono', Consolas, monospace; white-space: pre; user-select: text; -webkit-user-select: text; scrollbar-width: thin; scrollbar-color: var(--a3-key-ring) transparent; }
+  .ed-export .a3-dialog__actions { grid-auto-columns: auto; justify-content: end; }
+  .ed-export .a3-dialog__actions .a3-btn { padding-left: 18px; padding-right: 18px; }
+
+  @media (max-width: 980px) {
+    .ed { grid-template-columns: 208px minmax(0, 1fr) 264px; }
+    .pal__grid { grid-template-columns: 1fr; }
+    .tile--wide { grid-column: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="ed" id="ed">
+  <header class="ed-top ed-ui">
+    <div class="ed-top__l">
+      <a class="ed-logo" href="./" aria-label="adas3 컴포넌트">
+        <svg viewBox="-42 -42 466 466" aria-hidden="true">
+          <rect x="-21" y="-21" width="424" height="424" rx="82" fill="#fff" stroke="#8F87FF" stroke-width="42"/>
+          <path transform="translate(34 64)" d="M102.5 33H239.5L182 171H48.4Z" fill="#8F87FF" stroke="#8F87FF" stroke-width="66" stroke-linejoin="round"/>
+          <rect x="191" y="163" width="141" height="165" rx="70.5" fill="#fff"/>
+          <text x="201" y="327" font-family="Inter, 'Arial Black', Arial, sans-serif" font-weight="800" font-size="190" fill="#000">3</text>
+        </svg>
+      </a>
+      <button class="a3-btn a3-btn--key a3-btn--icon" id="undo" aria-label="되돌리기" title="되돌리기"><i class="fa-solid fa-rotate-left"></i></button>
+      <button class="a3-btn a3-btn--key a3-btn--icon" id="redo" aria-label="다시 하기" title="다시 하기"><i class="fa-solid fa-rotate-right"></i></button>
+    </div>
+    <a3-segment id="device" value="phone" aria-label="기기">
+      <button value="phone">휴대폰</button>
+      <button value="pc">PC</button>
+    </a3-segment>
+    <div class="ed-top__r">
+      <button class="a3-btn a3-btn--key a3-btn--icon" id="zout" aria-label="작게 보기" title="작게 보기"><span class="a3-icon a3-icon--minus"></span></button>
+      <button class="ed-zoom" id="zfit" title="화면에 맞추기">100%</button>
+      <button class="a3-btn a3-btn--key a3-btn--icon" id="zin" aria-label="크게 보기" title="크게 보기"><span class="a3-icon a3-icon--plus"></span></button>
+      <span class="ed-gap"></span>
+      <label class="a3-label"><input type="checkbox" class="a3-switch" id="live"><span>눌러 보기</span></label>
+      <span class="ed-gap"></span>
+      <button class="a3-btn a3-btn--key a3-btn--icon" id="theme" aria-label="편집기 밝기" title="편집기 밝기"><i class="fa-solid fa-moon"></i></button>
+      <button class="a3-btn" id="export">내보내기</button>
+    </div>
+  </header>
+
+  <aside class="ed-left"><div class="pal" id="pal"></div></aside>
+
+  <main class="ed-stage" id="stage">
+    <div class="dev-box" id="box">
+      <div class="dev" id="dev">
+        <div class="dev__bar"><i></i><i></i><i></i></div>
+        <div class="screen a3-real" id="screen">
+          <div class="layer" id="layer"></div>
+          <div class="ov" id="ov"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="ed-right ed-ui"><div class="pp" id="pp"></div></aside>
+</div>
+
+<dialog class="a3-dialog" id="clear" aria-labelledby="clear-title">
+  <h3 id="clear-title">화면을 비우시겠습니까?</h3>
+  <p>놓아 둔 컴포넌트가 모두 지워집니다</p>
+  <div class="a3-dialog__actions">
+    <button class="a3-btn a3-btn--key" data-a3-close="cancel">취소</button>
+    <button class="a3-btn" data-a3-close="ok">비우기</button>
+  </div>
+</dialog>
+
+<dialog class="a3-dialog ed-export" id="exp" aria-labelledby="exp-title">
+  <h3 id="exp-title">내보내기</h3>
+  <pre class="a3-dialog__scroll" id="code" tabindex="0"></pre>
+  <div class="a3-dialog__actions">
+    <button class="a3-btn a3-btn--key" data-a3-close="cancel">닫기</button>
+    <button class="a3-btn a3-btn--key" id="copy">복사</button>
+    <button class="a3-btn" id="save">파일 저장</button>
+  </div>
+</dialog>
+
+<script src="adas3.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ko" data-a3-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>adas3</title>
+<meta name="description" content="adas3 컴포넌트 모음">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<script>try { if (localStorage.getItem('a3-theme') === 'light') document.documentElement.setAttribute('data-a3-theme', 'light'); } catch (e) {}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@800&text=3&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/fontawesome.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/solid.min.css">
+<link rel="stylesheet" href="adas3.css">
+<style>
+  html { scrollbar-gutter: stable; scroll-behavior: smooth; background: var(--a3-bg); }
+  body { margin: 0; background: var(--a3-bg); color: var(--a3-text); font: 500 16px/1.5 var(--a3-font); }
+  .shell { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 31px; max-width: 1040px; margin: 0 auto; padding: 39px 26px 0; }
+  .side { position: sticky; top: 39px; align-self: start; display: flex; flex-direction: column; gap: 34px; box-sizing: border-box; height: calc(100dvh - 78px); }
+  .logo { display: block; width: 56px; margin-left: -6px; border-radius: 12px; }
+  .logo svg { display: block; width: 100%; height: auto; }
+  .side .foot { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: auto; }
+  .side .foot .a3-btn { font-size: 15px; gap: 8px; padding-left: 13px; padding-right: 14px; }
+  .side .foot .a3-btn i { font-size: 13px; margin-top: calc(-1 * var(--a3-nudge)); }
+  .side .a3-label { margin: 0 0 0 -13px; }
+  .cards { display: flex; flex-direction: column; gap: 8px; padding-bottom: 130px; }
+  .card { padding: 30px 34px 36px; background: var(--a3-card); scroll-margin-top: 39px; }
+  .card:first-child { border-radius: 40px 40px 0 0; }
+  .card h2 { margin: 0 0 24px; font: 700 22px/1.2 var(--a3-font); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 24px; }
+  .row--top { align-items: flex-start; }
+  .row + .row { margin-top: 30px; }
+  .fade { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; height: 83px; background: linear-gradient(to bottom, color-mix(in srgb, var(--a3-bg) 0%, transparent), var(--a3-bg)); pointer-events: none; }
+
+  @media (max-width: 760px) {
+    .shell { display: block; padding: 0; }
+    .side { top: 0; z-index: 10; flex-direction: row; align-items: center; gap: 14px; height: auto; padding: 12px 16px; background: var(--a3-bg); overflow-x: auto; scrollbar-width: none; }
+    .side::-webkit-scrollbar { display: none; }
+    .logo { flex: none; width: 40px; margin: 0; }
+    a3-nav { flex-direction: row; gap: 10px; font-size: 16px; }
+    a3-nav a { min-width: 0; height: 36px; padding-left: 11px; padding-right: 13px; gap: 7px; border-radius: 13px; }
+    a3-nav a > i { width: 17px; font-size: 15px; }
+    .a3-nav__pill { border-radius: 19px; }
+    .side .foot { flex-direction: row; align-items: center; gap: 10px; margin: 0; }
+    .side .a3-label { margin: 0 0 0 2px; }
+    .side .a3-label > span { display: none; }
+    .cards { padding: 0 0 110px; }
+    .card { padding: 24px 18px 28px; scroll-margin-top: 76px; }
+    .card:first-child { border-radius: 28px 28px 0 0; }
+    .row { gap: 20px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <a class="logo" href="#buttons" aria-label="adas3">
+      <svg viewBox="-42 -42 466 466" aria-hidden="true">
+        <rect x="-21" y="-21" width="424" height="424" rx="82" fill="#fff" stroke="#8F87FF" stroke-width="42"/>
+        <path transform="translate(34 64)" d="M102.5 33H239.5L182 171H48.4Z" fill="#8F87FF" stroke="#8F87FF" stroke-width="66" stroke-linejoin="round"/>
+        <rect x="191" y="163" width="141" height="165" rx="70.5" fill="#fff"/>
+        <text x="201" y="327" font-family="Inter, 'Arial Black', Arial, sans-serif" font-weight="800" font-size="190" fill="#000">3</text>
+      </svg>
+    </a>
+    <a3-nav id="nav" aria-label="컴포넌트">
+      <a href="#buttons" aria-current="page"><i class="fa-solid fa-hand-pointer"></i>버튼</a>
+      <a href="#choice"><i class="fa-solid fa-toggle-on"></i>선택</a>
+      <a href="#value"><i class="fa-solid fa-sliders"></i>값</a>
+      <a href="#input"><i class="fa-solid fa-keyboard"></i>입력</a>
+      <a href="#pick"><i class="fa-solid fa-list-ul"></i>고르기</a>
+      <a href="#show"><i class="fa-solid fa-bell"></i>표시</a>
+    </a3-nav>
+    <div class="foot">
+      <a class="a3-btn a3-btn--key a3-btn--sm" href="editor.html"><i class="fa-solid fa-pen-ruler"></i>에디터</a>
+      <label class="a3-label"><input type="checkbox" class="a3-switch" id="theme" checked aria-label="어두운 화면"><span>어둡게</span></label>
+    </div>
+  </aside>
+
+  <main class="cards">
+    <section class="card" id="buttons">
+      <h2>버튼</h2>
+      <div class="row row--top">
+        <button class="a3-btn">확인</button>
+        <button class="a3-btn a3-btn--dark">취소</button>
+        <button class="a3-btn a3-btn--light">다음</button>
+        <button class="a3-btn" aria-pressed="true" data-toggle>고정</button>
+        <button class="a3-btn" disabled>확인</button>
+      </div>
+      <div class="row">
+        <button class="a3-btn a3-btn--flat"><span class="a3-icon a3-icon--plus"></span>추가</button>
+        <button class="a3-btn a3-btn--key">취소</button>
+        <button class="a3-btn a3-btn--light a3-btn--flat">다음</button>
+        <button class="a3-btn a3-btn--key a3-btn--icon" aria-label="더하기"><span class="a3-icon a3-icon--plus"></span></button>
+        <button class="a3-btn a3-btn--key a3-btn--icon a3-btn--round" aria-label="검색"><span class="a3-icon a3-icon--search"></span></button>
+        <button class="a3-btn a3-btn--light a3-btn--flat a3-btn--icon" aria-label="닫기"><span class="a3-icon a3-icon--x"></span></button>
+      </div>
+      <div class="row">
+        <button class="a3-shape" aria-label="재생">
+          <svg width="63" height="74" viewBox="-27 -33.5 63 74" stroke-linejoin="round" aria-hidden="true">
+            <path class="a3-shape__base" d="M18 0L-9 15.59V-15.59Z" transform="translate(0 6.5)" stroke-width="35.5"/>
+            <g class="a3-shape__top">
+              <path class="a3-shape__ring" d="M18 0L-9 15.59V-15.59Z" stroke-width="35.5"/>
+              <path class="a3-shape__face" d="M18 0L-9 15.59V-15.59Z" stroke-width="24"/>
+            </g>
+          </svg>
+        </button>
+        <button class="a3-shape" aria-label="일시정지"><span class="a3-btn a3-btn--lg a3-btn--bar"></span><span class="a3-btn a3-btn--lg a3-btn--bar"></span></button>
+        <button class="a3-btn a3-btn--lg a3-btn--icon" aria-label="정지"></button>
+        <button class="a3-btn a3-btn--lg a3-btn--icon a3-btn--round" aria-label="녹화"></button>
+      </div>
+    </section>
+
+    <section class="card" id="choice">
+      <h2>선택</h2>
+      <div class="row">
+        <label class="a3-label"><input type="checkbox" class="a3-switch"><span>소리</span></label>
+        <label class="a3-label"><input type="checkbox" class="a3-switch" checked><span>진동</span></label>
+      </div>
+      <div class="row">
+        <label class="a3-label"><input type="checkbox" class="a3-check" checked><span>알림 받기</span></label>
+        <label class="a3-label"><input type="checkbox" class="a3-check"><span>자동 저장</span></label>
+      </div>
+      <div class="row">
+        <label class="a3-label"><input type="radio" class="a3-radio" name="cycle" checked><span>매일</span></label>
+        <label class="a3-label"><input type="radio" class="a3-radio" name="cycle"><span>매주</span></label>
+        <label class="a3-label"><input type="radio" class="a3-radio" name="cycle"><span>매월</span></label>
+      </div>
+    </section>
+
+    <section class="card" id="value">
+      <h2>값</h2>
+      <div class="row">
+        <a3-slider id="slider" value="62" aria-label="밝기"></a3-slider>
+        <div class="a3-progress" id="progress" style="--value: 62" role="progressbar" aria-label="진행" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
+      <div class="row">
+        <a3-stepper value="3" min="0" max="9" aria-label="수량"></a3-stepper>
+      </div>
+      <div class="row">
+        <a3-spinner></a3-spinner>
+        <a3-loading></a3-loading>
+        <div class="a3-progress a3-progress--loading" role="progressbar" aria-label="불러오는 중"></div>
+        <button class="a3-btn" aria-busy="true"><a3-spinner></a3-spinner>저장 중</button>
+      </div>
+    </section>
+
+    <section class="card" id="input">
+      <h2>입력</h2>
+      <div class="row">
+        <label class="a3-field"><input type="text" placeholder="이름" aria-label="이름"></label>
+        <label class="a3-field"><input type="text" value="홍길동" aria-label="이름"></label>
+        <label class="a3-field a3-field--search"><span class="a3-icon a3-icon--search"></span><input type="search" placeholder="검색" aria-label="검색"></label>
+      </div>
+    </section>
+
+    <section class="card" id="pick">
+      <h2>고르기</h2>
+      <div class="row">
+        <a3-select value="1" aria-label="항목">
+          <a3-option value="1">항목 1</a3-option>
+          <a3-option value="2">항목 2</a3-option>
+          <a3-option value="3">항목 3</a3-option>
+        </a3-select>
+        <a3-segment value="all" aria-label="상태">
+          <button value="all">전체</button>
+          <button value="doing">진행 중</button>
+          <button value="done">완료</button>
+        </a3-segment>
+      </div>
+      <div class="row" id="chips">
+        <button class="a3-chip" aria-pressed="false">디자인</button>
+        <button class="a3-chip" aria-pressed="true">개발</button>
+        <button class="a3-chip" aria-pressed="false">영상</button>
+        <span class="a3-chip a3-chip--selected">음악<button class="a3-chip__x" aria-label="음악 지우기"><span class="a3-icon a3-icon--x"></span></button></span>
+      </div>
+    </section>
+
+    <section class="card" id="show">
+      <h2>표시</h2>
+      <div class="row">
+        <span class="a3-badge">3</span>
+        <span class="a3-badge">12</span>
+        <span class="a3-badge a3-badge--dot" aria-label="새 소식"></span>
+      </div>
+      <div class="row">
+        <button class="a3-btn a3-btn--key" id="toast">알림 띄우기</button>
+        <button class="a3-btn a3-btn--key" data-a3-open="confirm">대화상자 열기</button>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="fade"></div>
+
+<dialog class="a3-dialog" id="confirm" aria-labelledby="confirm-title">
+  <h3 id="confirm-title">삭제하시겠습니까?</h3>
+  <p>삭제한 항목은 되돌릴 수 없습니다</p>
+  <div class="a3-dialog__actions">
+    <button class="a3-btn a3-btn--key" data-a3-close="cancel">취소</button>
+    <button class="a3-btn" data-a3-close="ok">삭제</button>
+  </div>
+</dialog>
+
+<script src="adas3.js"></script>
+<script>
+  const $ = s => document.querySelector(s);
+
+  /* 화면 밝기 */
+  const theme = $('#theme');
+  theme.checked = document.documentElement.getAttribute('data-a3-theme') !== 'light';
+  theme.addEventListener('change', () => {
+    const name = theme.checked ? 'dark' : 'light';
+    adas3.setTheme(name);
+    try { localStorage.setItem('a3-theme', name); } catch (e) {}
+  });
+
+  /* 눌러 두는 버튼, 칩 */
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-toggle], button.a3-chip');
+    if (t) t.setAttribute('aria-pressed', t.getAttribute('aria-pressed') !== 'true');
+    const x = e.target.closest('.a3-chip__x');
+    if (x) x.parentElement.remove();
+  });
+
+  /* 슬라이드바 값을 진행 바에 */
+  $('#slider').addEventListener('input', e => {
+    $('#progress').style.setProperty('--value', e.target.value);
+    $('#progress').setAttribute('aria-valuenow', e.target.value);
+  });
+
+  $('#toast').addEventListener('click', () => adas3.toast('저장되었습니다'));
+  $('#confirm').addEventListener('close', e => { if (e.target.returnValue === 'ok') adas3.toast('삭제되었습니다'); });
+
+  /* 보고 있는 칸을 사이드바에 표시 */
+  const nav = $('#nav');
+  const links = [...nav.querySelectorAll('a')];
+  const cards = links.map(a => $(a.getAttribute('href')));
+  let hold = 0;
+  nav.addEventListener('click', () => { hold = Date.now() + 900; });
+  addEventListener('scrollend', () => { hold = 0; spy(); });
+  function spy() {
+    if (Date.now() < hold) return;
+    const line = (matchMedia('(max-width: 760px)').matches ? 76 : 39) + 80;
+    let i = 0;
+    cards.forEach((c, k) => { if (c.getBoundingClientRect().top <= line) i = k; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = cards.length - 1;
+    if (links[i] === nav.current) return;
+    nav.select(links[i]);
+    if (matchMedia('(max-width: 760px)').matches) links[i].scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
+  addEventListener('scroll', spy, { passive: true });
+</script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3260" height="3976" viewBox="0 0 3260 3976" fill="none">
+<g id="버튼 (라벨)">
+  <rect x="0" y="22" width="399" height="244" rx="64" fill="#514D8B"/>
+  <rect x="11" y="11" width="377" height="212" rx="75" fill="#8F87FF" stroke="#D5D2FF" stroke-width="22"/>
+  <text x="130.5" y="141" font-family="Gmarket Sans TTF" font-weight="500" font-size="72" fill="#FFFFFF" xml:space="preserve">확인</text>
+</g>
+<g id="버튼 (눌림)">
+  <rect x="464" y="46" width="399" height="220" rx="64" fill="#514D8B"/>
+  <rect x="475" y="35" width="377" height="212" rx="75" fill="#8F87FF" stroke="#D5D2FF" stroke-width="22"/>
+  <text x="594.5" y="165" font-family="Gmarket Sans TTF" font-weight="500" font-size="72" fill="#FFFFFF" xml:space="preserve">확인</text>
+</g>
+<g id="버튼 (비활성)">
+  <rect x="939" y="43" width="377" height="212" rx="75" fill="#2B2B2B" stroke="#484848" stroke-width="22"/>
+  <text x="1058.5" y="173" font-family="Gmarket Sans TTF" font-weight="500" font-size="72" fill="#6E6E6E" xml:space="preserve">확인</text>
+</g>
+<g id="버튼 (어두움)">
+  <rect x="1392" y="22" width="399" height="244" rx="64" fill="#323232"/>
+  <rect x="1403" y="11" width="377" height="212" rx="75" fill="#353535" stroke="#707070" stroke-width="22"/>
+  <text x="1522.5" y="141" font-family="Gmarket Sans TTF" font-weight="500" font-size="72" fill="#FFFFFF" xml:space="preserve">취소</text>
+</g>
+<g id="버튼 (밝음)">
+  <rect x="1856" y="22" width="399" height="244" rx="64" fill="#6F6F6F"/>
+  <rect x="1867" y="11" width="377" height="212" rx="75" fill="#A4A4A4" stroke="#DCDCDC" stroke-width="22"/>
+  <text x="1986.5" y="141" font-family="Gmarket Sans TTF" font-weight="500" font-size="72" fill="#000000" xml:space="preserve">다음</text>
+</g>
+<g id="버튼 (납작)">
+  <rect x="2331" y="11" width="377" height="212" rx="75" fill="#8F87FF" stroke="#D5D2FF" stroke-width="22"/>
+  <path transform="translate(2437.5 117) scale(0.14) translate(-224 -256)" d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z" fill="#FFFFFF"/>
+  <text x="2498.5" y="141" font-family="Gmarket Sans TTF" font-weight="500" font-size="72" fill="#FFFFFF" xml:space="preserve">추가</text>
+</g>
+<g id="버튼 (납작, 어두움)">
+  <rect x="2795" y="11" width="377" height="212" rx="75" fill="#353535" stroke="#707070" stroke-width="22"/>
+  <text x="2914.5" y="141" font-family="Gmarket Sans TTF" font-weight="500" font-size="72" fill="#FFFFFF" xml:space="preserve">취소</text>
+</g>
+<g id="아이콘 버튼 (정지)">
+  <rect x="0" y="442" width="294" height="298" rx="64" fill="#514D8B"/>
+  <rect x="11" y="431" width="272" height="272" rx="75" fill="#8F87FF" stroke="#D5D2FF" stroke-width="22"/>
+</g>
+<g id="아이콘 버튼 (일시정지)">
+  <rect x="420" y="442" width="140" height="298" rx="40" fill="#514D8B"/>
+  <rect x="431" y="431" width="118" height="272" rx="51" fill="#8F87FF" stroke="#D5D2FF" stroke-width="22"/>
+  <rect x="590" y="442" width="140" height="298" rx="40" fill="#514D8B"/>
+  <rect x="601" y="431" width="118" height="272" rx="51" fill="#8F87FF" stroke="#D5D2FF" stroke-width="22"/>
+</g>
+<g id="아이콘 버튼 (녹화)">
+  <rect x="856" y="424" width="294" height="316" rx="147" fill="#514D8B"/>
+  <rect x="867" y="431" width="272" height="272" rx="136" fill="#8F87FF" stroke="#D5D2FF" stroke-width="22"/>
+</g>
+<g id="아이콘 버튼 (사각)">
+  <rect x="1287" y="461" width="212" height="212" rx="75" fill="#353535" stroke="#707070" stroke-width="22"/>
+  <path transform="translate(1393 567) scale(0.17) translate(-224 -256)" d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z" fill="#FFFFFF"/>
+</g>
+<g id="아이콘 버튼 (원)">
+  <rect x="1627" y="461" width="212" height="212" rx="106" fill="#353535" stroke="#707070" stroke-width="22"/>
+  <path transform="translate(1733 567) scale(0.17) translate(-256 -256)" d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z" fill="#FFFFFF"/>
+</g>
+<g id="아이콘 버튼 (닫기)">
+  <rect x="1967" y="461" width="212" height="212" rx="75" fill="#A4A4A4" stroke="#DCDCDC" stroke-width="22"/>
+  <path transform="translate(2073 567) scale(0.17) translate(-192 -256)" d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z" fill="#000000"/>
+</g>
+<g id="스위치">
+  <rect x="41" y="918" width="282" height="118" rx="59" fill="#2A2A2A" stroke="#707070" stroke-width="22"/>
+  <rect x="14" y="891" width="172" height="172" rx="86" fill="#A4A4A4" stroke="#DCDCDC" stroke-width="22"/>
+</g>
+<g id="스위치 (켜짐)">
+  <rect x="455" y="918" width="282" height="118" rx="59" fill="#514D8B" stroke="#8F87FF" stroke-width="22"/>
+  <rect x="592" y="891" width="172" height="172" rx="86" fill="#8F87FF" stroke="#D5D2FF" stroke-width="22"/>
+</g>
+<g id="체크박스">
+  <rect x="869" y="891" width="172" height="172" rx="59" fill="#353535" stroke="#707070" stroke-width="22"/>
+</g>
+<g id="체크박스 (선택됨)">
+  <rect x="1143" y="891" width="172" height="172" rx="59" fill="#8F87FF" stroke="#D5D2FF" stroke-width="22"/>
+  <path transform="translate(1229 977) scale(0.17) translate(-224 -256)" d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z" fill="#FFFFFF"/>
+</g>
+<g id="체크박스 (라벨)">
+  <rect x="1417" y="891" width="172" height="172" rx="59" fill="#8F87FF" stroke="#D5D2FF" stroke-width="22"/>
+  <path transform="translate(1503 977) scale(0.17) translate(-224 -256)" d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z" fill="#FFFFFF"/>
+  <text x="1640" y="1001" font-family="Gmarket Sans TTF" font-weight="500" font-size="72" fill="#FFFFFF" xml:space="preserve">알림 받기</text>
+</g>
+<g id="라디오">
+  <rect x="2049" y="891" width="172" height="172" rx="86" fill="#353535" stroke="#707070" stroke-width="22"/>
+</g>
+<g id="라디오 (선택됨)">
+  <rect x="2323" y="891" width="172" height="172" rx="86" fill="#8F87FF" stroke="#D5D2FF" stroke-width="22"/>
+  <rect x="2380" y="948" width="58" height="58" rx="29" fill="#FFFFFF"/>
+</g>
+<g id="라디오 (라벨)">
+  <rect x="2597" y="891" width="172" height="172" rx="86" fill="#8F87FF" stroke="#D5D2FF" stroke-width="22"/>
+  <rect x="2654" y="948" width="58" height="58" rx="29" fill="#FFFFFF"/>
+  <text x="2820" y="1001" font-family="Gmarket Sans TTF" font-weight="500" font-size="72" fill="#FFFFFF" xml:space="preserve">매일</text>
+</g>
+<g id="슬라이드바">
+  <rect x="11" y="1328" width="822" height="58" rx="29" fill="#2A2A2A" stroke="#707070" stroke-width="22"/>
+  <rect x="11" y="1328" width="518" height="58" rx="29" fill="#8F87FF" stroke="#D5D2FF" stroke-width="22"/>
+  <rect x="452" y="1291" width="132" height="132" rx="66" fill="#8F87FF" stroke="#D5D2FF" stroke-width="22"/>
+</g>
+<g id="진행 바">
+  <rect x="1005" y="1318" width="722" height="78" rx="39" fill="#2A2A2A" stroke="#707070" stroke-width="22"/>
+  <rect x="1005" y="1318" width="337" height="78" rx="39" fill="#8F87FF" stroke="#D5D2FF" stroke-width="22"/>
+</g>
+<g id="스테퍼">
+  <rect x="1899" y="1271" width="172" height="172" rx="59" fill="#353535" stroke="#707070" stroke-width="22"/>
+  <path transform="translate(1985 1357) scale(0.16) translate(-224 -256)" d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z" fill="#FFFFFF"/>
+  <text x="2141" y="1392" font-family="Gmarket Sans TTF" font-weight="500" font-size="110" fill="#FFFFFF" xml:space="preserve">3</text>
+  <rect x="2283" y="1271" width="172" height="172" rx="59" fill="#8F87FF" stroke="#D5D2FF" stroke-width="22"/>
+  <path transform="translate(2369 1357) scale(0.16) translate(-224 -256)" d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z" fill="#FFFFFF"/>
+</g>
+<g id="텍스트 필드">
+  <rect x="11" y="1621" width="662" height="212" rx="75" fill="#1C1C1C" stroke="#707070" stroke-width="22"/>
+  <rect x="22" y="1646" width="640" height="176" rx="64" fill="#2A2A2A"/>
+  <text x="82" y="1751" font-family="Gmarket Sans TTF" font-weight="500" font-size="72" fill="#8C8C8C" xml:space="preserve">이름</text>
+</g>
+<g id="텍스트 필드 (입력 중)">
+  <rect x="805" y="1621" width="662" height="212" rx="75" fill="#1C1C1C" stroke="#8F87FF" stroke-width="22"/>
+  <rect x="816" y="1646" width="640" height="176" rx="64" fill="#2A2A2A"/>
+  <text x="876" y="1751" font-family="Gmarket Sans TTF" font-weight="500" font-size="72" fill="#FFFFFF" xml:space="preserve">홍길동</text>
+  <rect x="1097" y="1683" width="8" height="88" rx="4" fill="#8F87FF"/>
+</g>
+<g id="검색 필드">
+  <rect x="1599" y="1621" width="662" height="212" rx="106" fill="#1C1C1C" stroke="#707070" stroke-width="22"/>
+  <rect x="1610" y="1646" width="640" height="176" rx="88" fill="#2A2A2A"/>
+  <path transform="translate(1706 1727) scale(0.14) translate(-256 -256)" d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z" fill="#8C8C8C"/>
+  <text x="1770" y="1751" font-family="Gmarket Sans TTF" font-weight="500" font-size="72" fill="#8C8C8C" xml:space="preserve">검색</text>
+</g>
+<g id="드롭다운">
+  <rect x="11" y="2021" width="542" height="212" rx="75" fill="#353535" stroke="#707070" stroke-width="22"/>
+  <text x="82" y="2151" font-family="Gmarket Sans TTF" font-weight="500" font-size="72" fill="#FFFFFF" xml:space="preserve">항목 1</text>
+  <path transform="translate(458 2127) scale(0.12) translate(-256 -256)" d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z" fill="#FFFFFF"/>
+</g>
+<g id="드롭다운 (펼침)">
+  <rect x="685" y="2021" width="542" height="212" rx="75" fill="#353535" stroke="#8F87FF" stroke-width="22"/>
+  <text x="756" y="2151" font-family="Gmarket Sans TTF" font-weight="500" font-size="72" fill="#FFFFFF" xml:space="preserve">항목 1</text>
+  <path transform="translate(1132 2127) rotate(180) scale(0.12) translate(-256 -256)" d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z" fill="#FFFFFF"/>
+  <rect x="674" y="2298" width="564" height="524" rx="64" fill="#323232"/>
+  <rect x="685" y="2287" width="542" height="492" rx="75" fill="#353535" stroke="#707070" stroke-width="22"/>
+  <rect x="723" y="2325" width="466" height="124" rx="47" fill="#D5D2FF" stroke="#8F87FF" stroke-width="14"/>
+  <text x="766" y="2408.5" font-family="Gmarket Sans TTF" font-weight="500" font-size="64" fill="#000000" xml:space="preserve">항목 1</text>
+  <text x="766" y="2554.5" font-family="Gmarket Sans TTF" font-weight="500" font-size="64" fill="#FFFFFF" xml:space="preserve">항목 2</text>
+  <text x="766" y="2700.5" font-family="Gmarket Sans TTF" font-weight="500" font-size="64" fill="#FFFFFF" xml:space="preserve">항목 3</text>
+</g>
+<g id="세그먼트">
+  <rect x="1359" y="2021" width="982" height="232" rx="87" fill="#2A2A2A" stroke="#707070" stroke-width="22"/>
+  <rect x="1397" y="2059" width="287.33" height="156" rx="55" fill="#8F87FF" stroke="#D5D2FF" stroke-width="22"/>
+  <text x="1478.67" y="2158.5" font-family="Gmarket Sans TTF" font-weight="500" font-size="64" fill="#FFFFFF" xml:space="preserve">전체</text>
+  <text x="1748" y="2158.5" font-family="Gmarket Sans TTF" font-weight="500" font-size="64" fill="#B4B4B4" xml:space="preserve">진행 중</text>
+  <text x="2097.33" y="2158.5" font-family="Gmarket Sans TTF" font-weight="500" font-size="64" fill="#B4B4B4" xml:space="preserve">완료</text>
+</g>
+<g id="칩">
+  <rect x="15" y="2945" width="272" height="124" rx="45" fill="#353535" stroke="#707070" stroke-width="14"/>
+  <text x="70" y="3026" font-family="Gmarket Sans TTF" font-weight="500" font-size="56" fill="#FFFFFF" xml:space="preserve">디자인</text>
+</g>
+<g id="칩 (선택됨)">
+  <rect x="361" y="2945" width="218" height="124" rx="45" fill="#D5D2FF" stroke="#8F87FF" stroke-width="14"/>
+  <text x="416" y="3026" font-family="Gmarket Sans TTF" font-weight="500" font-size="56" fill="#000000" xml:space="preserve">개발</text>
+</g>
+<g id="칩 (삭제)">
+  <rect x="653" y="2945" width="276" height="124" rx="45" fill="#D5D2FF" stroke="#8F87FF" stroke-width="14"/>
+  <text x="708" y="3026" font-family="Gmarket Sans TTF" font-weight="500" font-size="56" fill="#000000" xml:space="preserve">음악</text>
+  <path transform="translate(860 3007) scale(0.1) translate(-192 -256)" d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z" fill="#000000"/>
+</g>
+<g id="뱃지">
+  <rect x="1064" y="2953" width="108" height="108" rx="54" fill="#8F87FF" stroke="#D5D2FF" stroke-width="12"/>
+  <text x="1100" y="3024" font-family="Gmarket Sans TTF" font-weight="700" font-size="54" fill="#FFFFFF" xml:space="preserve">3</text>
+</g>
+<g id="뱃지 (점)">
+  <rect x="1220" y="2979" width="56" height="56" rx="28" fill="#8F87FF" stroke="#D5D2FF" stroke-width="12"/>
+</g>
+<g id="알림">
+  <rect x="1408" y="2912" width="904" height="224" rx="64" fill="#323232"/>
+  <rect x="1419" y="2901" width="882" height="192" rx="75" fill="#353535" stroke="#707070" stroke-width="22"/>
+  <path transform="translate(1526 2997) scale(0.16) translate(-256 -256)" d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z" fill="#8F87FF"/>
+  <text x="1596" y="3018.5" font-family="Gmarket Sans TTF" font-weight="500" font-size="64" fill="#FFFFFF" xml:space="preserve">저장되었습니다</text>
+</g>
+<g id="대화상자">
+  <rect x="11" y="3301" width="1062" height="622" rx="91" fill="#353535" stroke="#707070" stroke-width="22"/>
+  <text x="94" y="3457" font-family="Gmarket Sans TTF" font-weight="700" font-size="76" fill="#FFFFFF" xml:space="preserve">삭제하시겠습니까?</text>
+  <text x="94" y="3559.5" font-family="Gmarket Sans TTF" font-weight="500" font-size="52" fill="#B4B4B4" xml:space="preserve">삭제한 항목은 되돌릴 수 없습니다</text>
+  <rect x="105" y="3631" width="408" height="172" rx="63" fill="#353535" stroke="#707070" stroke-width="22"/>
+  <text x="247" y="3738.5" font-family="Gmarket Sans TTF" font-weight="500" font-size="64" fill="#FFFFFF" xml:space="preserve">취소</text>
+  <rect x="560" y="3642" width="430" height="198" rx="52" fill="#514D8B"/>
+  <rect x="571" y="3631" width="408" height="172" rx="63" fill="#8F87FF" stroke="#D5D2FF" stroke-width="22"/>
+  <text x="713" y="3738.5" font-family="Gmarket Sans TTF" font-weight="500" font-size="64" fill="#FFFFFF" xml:space="preserve">삭제</text>
+</g>
+</svg>

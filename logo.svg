@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 -42 466 466">
+  <rect x="-21" y="-21" width="424" height="424" rx="82" fill="#fff" stroke="#8F87FF" stroke-width="42"/>
+  <path transform="translate(34 64)" d="M102.5 33H239.5L182 171H48.4Z" fill="#8F87FF" stroke="#8F87FF" stroke-width="66" stroke-linejoin="round"/>
+  <rect x="191" y="163" width="141" height="165" rx="70.5" fill="#fff"/>
+  <text x="201" y="327" font-family="Inter, 'Arial Black', Arial, sans-serif" font-weight="800" font-size="190" fill="#000">3</text>
+</svg>
