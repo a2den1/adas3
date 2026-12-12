@@ -64,6 +64,18 @@ adas3.sound.enabled = false;   // 효과음 끄기
 
 효과음은 [Case Portman Audio](https://caseportman.itch.io/cute-cozy-ui-sfx-free-sample-pack) 의 Cute & Cozy UI SFX (Free Pack) 에서 가져와 음량과 길이를 다듬은 것입니다. adas3 를 쓰는 곳에서는 "Case Portman Audio" 를 밝혀 주세요. `sounds/` 의 파일만 따로 떼어 나눠 주는 것은 허락되지 않습니다.
 
+## 글꼴
+
+adas3 는 adas3 Sans 를 씁니다. Gmarket Sans 를 바탕으로, 굵은 글자가 화면에서 뭉개지지 않게 고친 글꼴입니다.
+
+- 공식 원본에 든 화면 맞춤 정보를 그대로 살려, 자주 쓰는 한글 2,350자의 가로 획이 픽셀에 맞춰 또렷하게 그려집니다.
+- 그 정보가 없는 나머지 한글 8,822자와 낱자는 틈 벌리기를 거칩니다. 획 사이가 너무 좁은 곳만 찾아 그 틈을 마주 보는 변만 조금 물리므로, 굵기와 글자 폭은 그대로입니다.
+- 자주 쓰는 글자와 드문 글자를 두 파일로 나눠, 드문 글자가 있을 때만 두 번째 파일을 받습니다.
+
+글꼴을 다시 만들려면 `python fonts/build.py` 를 실행합니다. 공식 원본을 받아 `fonts/` 에 woff2 를 씁니다.
+
+Gmarket Sans 는 eBay Korea 의 글꼴이며 SIL Open Font License 1.1 을 따릅니다. adas3 Sans 도 같은 라이선스입니다 (`fonts/OFL.txt`).
+
 ## 파일
 
 | 파일 | 내용 |
@@ -71,5 +83,6 @@ adas3.sound.enabled = false;   // 효과음 끄기
 | `adas3.css` | 컴포넌트 모양 |
 | `adas3.js` | 태그 컴포넌트, 알림, 대화상자, 테마 |
 | `index.html` | 컴포넌트 모음 |
+| `fonts/` | adas3 Sans 글꼴과 만드는 스크립트 |
 | `sounds/` | 효과음 (Case Portman Audio) |
 | `design/` | 컴포넌트 시안 SVG 와 만드는 스크립트 |

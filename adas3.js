@@ -1,4 +1,4 @@
-/* adas3 3.3.0
+/* adas3 3.4.0
    효과음: Case Portman Audio, Cute & Cozy UI SFX (Free Pack)
    https://caseportman.itch.io/cute-cozy-ui-sfx-free-sample-pack
    음량과 길이를 다듬어 sounds/ 에 넣었다. 효과음 파일만 따로 떼어 나눠 주면 안 된다 */
@@ -527,5 +527,5 @@
     document.documentElement.setAttribute('data-a3-theme', name === 'light' ? 'light' : 'dark');
   }
 
-  window.adas3 = { version: '3.3.0', toast, open, close, setTheme, sound };
+  window.adas3 = { version: '3.4.0', toast, open, close, setTheme, sound };
 })();

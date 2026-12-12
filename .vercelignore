@@ -1,2 +1,4 @@
 design
 .vercel
+fonts/src
+fonts/build.py
