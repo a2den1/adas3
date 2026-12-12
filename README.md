@@ -51,7 +51,18 @@
 ```js
 adas3.toast('저장되었습니다');
 adas3.setTheme('light');
+adas3.sound.enabled = false;   // 효과음 끄기
 ```
+
+## 효과음
+
+키를 누르고 뗄 때, 스위치와 세그먼트를 바꿀 때, 드롭다운과 대화상자를 열고 닫을 때, 알림이 뜰 때 짧은 소리가 납니다. 브라우저 규칙상 사용자가 화면을 한 번 누른 뒤부터 소리가 납니다.
+
+- 끄기: `adas3.sound.enabled = false`, 또는 어떤 요소에 `data-a3-sound="off"` 를 걸면 그 안에서는 소리가 나지 않습니다. 안쪽에서 `data-a3-sound="on"` 으로 다시 켤 수 있습니다.
+- 크기: `adas3.sound.volume = 0.5`
+- 직접 내기: `adas3.sound.play('success')` (`press`, `release`, `tick`, `open`, `close`, `success`, `warning`, `error`, `blip`)
+
+효과음은 [Case Portman Audio](https://caseportman.itch.io/cute-cozy-ui-sfx-free-sample-pack) 의 Cute & Cozy UI SFX (Free Pack) 에서 가져와 음량과 길이를 다듬은 것입니다. adas3 를 쓰는 곳에서는 "Case Portman Audio" 를 밝혀 주세요. `sounds/` 의 파일만 따로 떼어 나눠 주는 것은 허락되지 않습니다.
 
 ## 에디터
 
@@ -65,4 +76,5 @@ adas3.setTheme('light');
 | `adas3.js` | 태그 컴포넌트, 알림, 대화상자, 테마 |
 | `index.html` | 컴포넌트 모음 |
 | `editor.html`, `editor.js` | 화면 에디터 |
+| `sounds/` | 효과음 (Case Portman Audio) |
 | `design/` | 컴포넌트 시안 SVG 와 만드는 스크립트 |

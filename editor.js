@@ -790,6 +790,8 @@
     liveBox.checked = on;
     ed.classList.toggle('is-live', on);
     screen.classList.toggle('is-live', on);
+    /* 편집 중에는 조용히, 눌러 볼 때만 소리를 낸다 */
+    screen.setAttribute('data-a3-sound', on ? 'on' : 'off');
     if (on) { flush(); sel = null; drawSel(); drawPanel(); } else renderScreen();
   }
   liveBox.addEventListener('change', () => setLive(liveBox.checked));

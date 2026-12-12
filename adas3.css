@@ -1,4 +1,4 @@
-/* adas3 3.2.0 — 면, 테, 받침으로 이루어진 키캡 UI
+/* adas3 3.3.0 — 면, 테, 받침으로 이루어진 키캡 UI
    아이콘 모양: Font Awesome Free 6.7.2 solid (CC BY 4.0) */
 
 @font-face { font-family: 'Gmarket Sans'; font-weight: 300; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansLight.woff') format('woff'); }
@@ -21,6 +21,9 @@
   --a3-press: .06s;                               /* 누를 때 */
   --a3-lift: .2s cubic-bezier(.2, .9, .3, 1);     /* 뗄 때 */
 }
+/* 누른 깊이. 면의 위치와 받침이 같은 값 하나로 그려져야 받침이 흔들리지 않는다 */
+@property --_p { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
 /* 어두운 테마 (기본). data-a3-theme 은 문서 안쪽 요소에도 걸 수 있다 */
 :root, [data-a3-theme="dark"] {
   --a3-bg: #1E1E1E; --a3-card: #272727; --a3-text: #FFFFFF; --a3-sub: #B4B4B4; --a3-muted: #8C8C8C;
@@ -58,14 +61,14 @@
   margin: 0 0 var(--_d); border: var(--a3-ring) solid var(--_r); border-radius: calc(var(--a3-r) + var(--a3-ring));
   background: var(--_f); color: var(--_i); font: 500 18px/1 var(--a3-font); white-space: nowrap; text-decoration: none;
   box-shadow: 0 calc(var(--_d) - var(--_p)) 0 var(--_b); transform: translateY(var(--_p));
-  transition: transform var(--a3-lift), box-shadow var(--a3-lift), background-color .12s, border-color .15s, color .15s;
+  transition: --_p var(--a3-lift), background-color .12s, border-color .15s, color .15s;
   cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; appearance: none; -webkit-appearance: none; outline: 0;
 }
 /* 면이 내려가도 누른 자리가 버튼 밖으로 나가지 않게 */
 .a3-btn::before { content: ''; position: absolute; inset: calc(-1 * var(--a3-ring) - var(--_d)) calc(-1 * var(--a3-ring)); }
 /* 누르면 면이 받침 위에 그대로 내려앉는다 */
 .a3-btn:active, .a3-btn[aria-pressed="true"], .a3-btn.is-pressed { --_p: var(--_d); }
-.a3-btn:active, .a3-btn.is-pressed { transition: transform var(--a3-press) ease-out, box-shadow var(--a3-press) ease-out, background-color .12s, border-color .15s, color .15s; }
+.a3-btn:active, .a3-btn.is-pressed { transition: --_p var(--a3-press) ease-out, background-color .12s, border-color .15s, color .15s; }
 .a3-btn:focus-visible, .a3-chip:focus-visible, .a3-shape:focus-visible, a3-slider:focus-visible, a3-segment button:focus-visible, a3-nav a:focus-visible { outline: 2px solid var(--a3-text); outline-offset: 3px; }
 .a3-btn--dark { --_f: var(--a3-dark); --_r: var(--a3-dark-ring); --_b: var(--a3-dark-base); --_i: var(--a3-on-dark); }
 .a3-btn--light { --_f: var(--a3-light); --_r: var(--a3-light-ring); --_b: var(--a3-light-base); --_i: var(--a3-on-light); }
@@ -84,16 +87,16 @@
 .a3-btn--bar { --a3-r: 10px; width: 36px; min-width: 0; padding: 0; }
 
 /* 모양 버튼: 모양 자체가 버튼 */
-.a3-shape { --_p: 0px; display: inline-flex; gap: 8px; flex: none; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; appearance: none; -webkit-appearance: none; outline: 0; -webkit-tap-highlight-color: transparent; border-radius: 16px; }
+.a3-shape { --_p: 0px; transition: --_p var(--a3-lift); display: inline-flex; gap: 8px; flex: none; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; appearance: none; -webkit-appearance: none; outline: 0; -webkit-tap-highlight-color: transparent; border-radius: 16px; }
 .a3-shape svg { display: block; overflow: visible; }
 .a3-shape__base { fill: var(--a3-accent-base); stroke: var(--a3-accent-base); }
 .a3-shape__ring { fill: var(--a3-accent-ring); stroke: var(--a3-accent-ring); }
 .a3-shape__face { fill: var(--a3-accent); stroke: var(--a3-accent); }
-.a3-shape__top { transform: translateY(var(--_p)); transition: transform var(--a3-lift); }
+.a3-shape__top { transform: translateY(var(--_p)); }
 .a3-shape:active { --_p: 6.5px; }
-.a3-shape:active .a3-shape__top { transition: transform var(--a3-press) ease-out; }
+.a3-shape:active { transition: --_p var(--a3-press) ease-out; }
 .a3-shape .a3-btn { pointer-events: none; }
-.a3-shape:active .a3-btn { --_p: var(--_d); }
+.a3-shape:active .a3-btn { --_p: var(--_d); transition: --_p var(--a3-press) ease-out; }
 
 /* ───────── 스위치 ───────── */
 .a3-switch {

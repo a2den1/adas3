@@ -37,6 +37,8 @@
   .row { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 24px; }
   .row--top { align-items: flex-start; }
   .row + .row { margin-top: 30px; }
+  .credit { margin: 14px 0 0 34px; color: var(--a3-muted); font-size: 13px; }
+  .credit a { color: inherit; }
   .fade { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; height: 83px; background: linear-gradient(to bottom, color-mix(in srgb, var(--a3-bg) 0%, transparent), var(--a3-bg)); pointer-events: none; }
 
   @media (max-width: 760px) {
@@ -54,6 +56,7 @@
     .cards { --a3-section-r: 28px; padding: 0 0 110px; }
     .card { padding: 24px 18px 28px; scroll-margin-top: 76px; }
     .row { gap: 20px 18px; }
+    .credit { margin-left: 18px; }
   }
 </style>
 </head>
@@ -79,6 +82,7 @@
     </a3-nav>
     <div class="foot">
       <a class="a3-btn a3-btn--key a3-btn--sm" href="editor.html"><i class="fa-solid fa-pen-ruler"></i>에디터</a>
+      <label class="a3-label"><input type="checkbox" class="a3-switch" id="sound" checked aria-label="효과음"><span>소리</span></label>
       <label class="a3-label"><input type="checkbox" class="a3-switch" id="theme" checked aria-label="어두운 화면"><span>어둡게</span></label>
     </div>
   </aside>
@@ -205,6 +209,7 @@
         </div>
       </div>
     </section>
+    <p class="credit">효과음 <a href="https://caseportman.itch.io/cute-cozy-ui-sfx-free-sample-pack" target="_blank" rel="noopener">Case Portman Audio</a></p>
   </main>
 </div>
 <div class="fade"></div>
@@ -229,6 +234,15 @@
     const name = theme.checked ? 'dark' : 'light';
     adas3.setTheme(name);
     try { localStorage.setItem('a3-theme', name); } catch (e) {}
+  });
+
+  /* 효과음 */
+  const sound = $('#sound');
+  try { sound.checked = localStorage.getItem('a3-sound') !== 'off'; } catch (e) {}
+  adas3.sound.enabled = sound.checked;
+  sound.addEventListener('change', () => {
+    adas3.sound.enabled = sound.checked;
+    try { localStorage.setItem('a3-sound', sound.checked ? 'on' : 'off'); } catch (e) {}
   });
 
   /* 눌러 두는 버튼, 칩 */

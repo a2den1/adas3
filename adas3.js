@@ -1,4 +1,7 @@
-/* adas3 3.1.0 */
+/* adas3 3.3.0
+   효과음: Case Portman Audio, Cute & Cozy UI SFX (Free Pack)
+   https://caseportman.itch.io/cute-cozy-ui-sfx-free-sample-pack
+   음량과 길이를 다듬어 sounds/ 에 넣었다. 효과음 파일만 따로 떼어 나눠 주면 안 된다 */
 (() => {
   'use strict';
   if (window.adas3) return;
@@ -18,6 +21,94 @@
   };
   const SPRING = 'cubic-bezier(.3, 1.35, .5, 1)';
   const still = () => document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ───────── 소리 ───────── */
+  const LEVEL = { press: .5, release: .42, tick: .3, open: .38, close: .34, success: .42, warning: .4, error: .36, blip: .22 };
+  const sound = {
+    enabled: true,
+    volume: 1,
+    base: new URL('sounds/', document.currentScript?.src || location.href).href,
+    play: (name, opt) => play(name, opt),
+    preload: () => Object.keys(LEVEL).forEach(load),
+  };
+  let ctx = null, decoder = null;
+  const loading = {}, ready = {};
+  const AC = window.AudioContext || window.webkitAudioContext;
+  /* data-a3-sound="off" 이 걸린 곳 안에서는 소리를 내지 않는다 ("on" 으로 다시 켤 수 있다) */
+  const quiet = node => {
+    if (!sound.enabled || !AC) return true;
+    const host = (node && node.closest ? node : document.documentElement).closest('[data-a3-sound]');
+    return host?.getAttribute('data-a3-sound') === 'off';
+  };
+  function load(name) {
+    if (!(name in LEVEL) || !AC) return Promise.resolve(null);
+    if (!loading[name]) {
+      /* 손대기 전에도 풀어 둘 수 있게 오프라인 문맥으로 푼다 */
+      decoder = decoder || ctx || new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 44100);
+      loading[name] = fetch(sound.base + name + '.wav')
+        .then(r => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
+        .then(b => new Promise((ok, no) => decoder.decodeAudioData(b, ok, no)))
+        .then(buf => (ready[name] = buf))
+        .catch(() => null);
+    }
+    return loading[name];
+  }
+  /* 브라우저는 사용자가 손을 댄 뒤에만 소리를 낸다 */
+  function unlock() {
+    if (!AC || quiet()) return;
+    if (!ctx) {
+      try { ctx = new AC({ latencyHint: 'interactive' }); } catch { return; }
+      sound.preload();
+    }
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+  }
+  function play(name, { node, volume = 1, rate = 1 } = {}) {
+    if (quiet(node)) return;
+    const buf = ready[name];
+    if (!buf || !ctx || ctx.state !== 'running') { load(name); return; }
+    const src = ctx.createBufferSource();
+    const gain = ctx.createGain();
+    src.buffer = buf;
+    src.playbackRate.value = rate;
+    gain.gain.value = (LEVEL[name] ?? .4) * sound.volume * volume;
+    src.connect(gain);
+    gain.connect(ctx.destination);
+    src.start();
+  }
+  ['pointerdown', 'keydown', 'touchend'].forEach(t => addEventListener(t, unlock, { capture: true, passive: true }));
+  /* 첫 손길에 바로 소리가 나도록 미리 받아 둔다 */
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 1200));
+  addEventListener('load', () => idle(() => { if (!quiet()) sound.preload(); }), { once: true });
+
+  /* 키: 누를 때 한 번, 뗄 때 한 번 */
+  const keyOf = t => {
+    if (!t || !t.closest) return null;
+    const k = t.closest('.a3-shape') || t.closest('.a3-btn, .a3-chip');
+    if (!k || k.matches(':disabled, [aria-disabled="true"], .a3-select__trigger')) return null;
+    return k;
+  };
+  let held = null;
+  const lift = () => { if (held) play('release', { node: held }); held = null; };
+  document.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    held = keyOf(e.target);
+    if (held) play('press', { node: held });
+  }, true);
+  document.addEventListener('pointerup', lift, true);
+  document.addEventListener('pointercancel', () => { held = null; }, true);
+  document.addEventListener('keydown', e => {
+    if (e.repeat || (e.key !== 'Enter' && e.key !== ' ')) return;
+    const k = keyOf(e.target);
+    if (k && k === e.target) { held = k; play('press', { node: k }); }
+  }, true);
+  document.addEventListener('keyup', e => { if (e.key === 'Enter' || e.key === ' ') lift(); }, true);
+  /* 스위치, 체크박스, 라디오 */
+  document.addEventListener('change', e => {
+    const t = e.target;
+    if (!t.matches) return;
+    if (t.matches('.a3-switch, .a3-check')) play(t.checked ? 'tick' : 'release', { node: t });
+    else if (t.matches('.a3-radio')) play('tick', { node: t });
+  }, true);
 
   /* 자식이 아직 파싱되지 않았을 수 있어 문서가 준비된 뒤에 꾸민다 */
   class Base extends HTMLElement {
@@ -58,7 +149,7 @@
         const r = this.getBoundingClientRect();
         const t = clamp((e.clientX - r.left - 20) / Math.max(1, r.width - 40), 0, 1);
         const v = this._snap(this.min + t * (this.max - this.min));
-        if (v !== this.value) { this.value = v; fire(this, 'input'); }
+        if (v !== this.value) { this.value = v; this._blip(); fire(this, 'input'); }
       };
       this.addEventListener('pointerdown', e => {
         if (e.button) return;
@@ -85,9 +176,15 @@
         if (v == null) return;
         e.preventDefault();
         v = this._snap(v);
-        if (v !== this.value) { this.value = v; fire(this, 'input'); fire(this, 'change'); }
+        if (v !== this.value) { this.value = v; this._blip(); fire(this, 'input'); fire(this, 'change'); }
       });
       this.sync();
+    }
+    _blip() {
+      const now = performance.now();
+      if (now - (this._said || 0) < 55) return;
+      this._said = now;
+      play('blip', { node: this, rate: .8 + .6 * (this.value - this.min) / (this.max - this.min || 1) });
     }
     sync() {
       const span = this.max - this.min || 1;
@@ -193,6 +290,7 @@
       if (on === this.open) return;
       this.toggleAttribute('open', on);
       this._trigger.setAttribute('aria-expanded', on);
+      play(on ? 'open' : 'close', { node: this });
       if (on) this.sync();
       if (on) document.addEventListener('pointerdown', this._outside, true);
       else document.removeEventListener('pointerdown', this._outside, true);
@@ -202,7 +300,7 @@
       if (!o) return;
       const changed = o.getAttribute('value') !== this.value;
       this.value = o.getAttribute('value');
-      if (changed) { fire(this, 'input'); fire(this, 'change'); }
+      if (changed) { play('tick', { node: this }); fire(this, 'input'); fire(this, 'change'); }
       if (close) setTimeout(() => this.toggle(false), changed && !still() ? 170 : 0);
     }
     sync() {
@@ -263,6 +361,7 @@
       const v = this._items[i].getAttribute('value');
       if (v === this.value) return;
       this.value = v;
+      play('tick', { node: this });
       fire(this, 'input');
       fire(this, 'change');
     }
@@ -282,7 +381,9 @@
       this.prepend(this._pill);
       this.addEventListener('click', e => {
         const a = e.target.closest('a');
-        if (a && this.contains(a)) this.select(a);
+        if (!a || !this.contains(a)) return;
+        if (a !== this.current) play('tick', { node: this });
+        this.select(a);
       });
       const place = () => this._place();
       if (window.ResizeObserver) new ResizeObserver(place).observe(this);
@@ -350,8 +451,9 @@
       if (c.isConnected && d && c.animate) c.animate({ transform: [`translateY(${d}px)`, 'none'] }, { duration: 260, easing: EASE });
     });
   }
-  function toast(message, { icon: name = 'success', duration = 2600, into } = {}) {
+  function toast(message, { icon: name = 'success', duration = 2600, into, sound: tone } = {}) {
     const host = into || document.body;
+    play(tone ?? (name === 'success' ? 'success' : name === 'x' ? 'error' : 'tick'), { node: host });
     let stack = [...host.children].find(c => c.classList.contains('a3-toasts'));
     if (!stack) {
       stack = el('div', 'a3-toasts' + (into ? ' a3-toasts--inside' : ''));
@@ -387,11 +489,13 @@
     if (!d || d.open) return;
     d.classList.remove('is-closing');
     d.showModal();
+    play('open', { node: d });
   }
   function close(d, value) {
     d = find(d);
     if (!d || !d.open || d.classList.contains('is-closing')) return;
     const done = () => { d.classList.remove('is-closing'); if (d.open) d.close(value); };
+    play('close', { node: d });
     if (still()) return done();
     d.classList.add('is-closing');
     d.addEventListener('animationend', done, { once: true });
@@ -423,5 +527,5 @@
     document.documentElement.setAttribute('data-a3-theme', name === 'light' ? 'light' : 'dark');
   }
 
-  window.adas3 = { version: '3.2.0', toast, open, close, setTheme };
+  window.adas3 = { version: '3.3.0', toast, open, close, setTheme, sound };
 })();
