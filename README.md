@@ -6,7 +6,7 @@
 
 키캡처럼 생긴 웹 UI 컴포넌트 모음
 
-[컴포넌트](https://adas3-sigma.vercel.app) | [에디터](https://adas3-sigma.vercel.app/editor)
+[컴포넌트](https://adas3-sigma.vercel.app)
 
 </div>
 
@@ -64,10 +64,6 @@ adas3.sound.enabled = false;   // 효과음 끄기
 
 효과음은 [Case Portman Audio](https://caseportman.itch.io/cute-cozy-ui-sfx-free-sample-pack) 의 Cute & Cozy UI SFX (Free Pack) 에서 가져와 음량과 길이를 다듬은 것입니다. adas3 를 쓰는 곳에서는 "Case Portman Audio" 를 밝혀 주세요. `sounds/` 의 파일만 따로 떼어 나눠 주는 것은 허락되지 않습니다.
 
-## 에디터
-
-왼쪽에서 컴포넌트를 끌어다 휴대폰이나 PC 화면에 놓고, 오른쪽에서 속성을 고칩니다. 만든 화면은 HTML 로 내보낼 수 있습니다.
-
 ## 파일
 
 | 파일 | 내용 |
@@ -75,6 +71,5 @@ adas3.sound.enabled = false;   // 효과음 끄기
 | `adas3.css` | 컴포넌트 모양 |
 | `adas3.js` | 태그 컴포넌트, 알림, 대화상자, 테마 |
 | `index.html` | 컴포넌트 모음 |
-| `editor.html`, `editor.js` | 화면 에디터 |
 | `sounds/` | 효과음 (Case Portman Audio) |
 | `design/` | 컴포넌트 시안 SVG 와 만드는 스크립트 |
