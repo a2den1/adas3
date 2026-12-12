@@ -186,10 +186,22 @@
     box: {
       name: '칸', resize: 'wh', back: true, wide: true, w: 358, h: 160,
       defaults: { radius: 'top', fill: 'card' },
-      tile: { w: 150, h: 58, p: { fill: 'slot' } },
+      tile: { w: 150, h: 58, p: { fill: 'key' } },
       fields: [pick('radius', '모서리', [['top', '위만 둥글게'], ['full', '모두 둥글게'], ['l', '조금 둥글게'], ['m', '키만큼'], ['none', '각지게']]),
         pick('fill', '색', [['card', '칸'], ['bg', '바탕'], ['key', '키'], ['slot', '홈'], ['accent', '보라'], ['sel', '연보라']])],
       render: (p, it) => `<div style="width:${it.w || 358}px;height:${it.h || 160}px;border-radius:${RADII[p.radius] || 0};background:var(--a3-${safe(p.fill) || 'card'})"></div>`,
+    },
+    sections: {
+      name: '섹션', resize: 'w', back: true, wide: true, w: 358,
+      defaults: { heights: '152, 140, 160', round: 'top', fill: 'card' },
+      tile: { w: 150, p: { heights: '18, 12, 14', fill: 'key' } },
+      fields: [text('heights', '칸 높이'), pick('round', '모서리', [['top', '첫 칸 위만'], ['both', '위아래'], ['square', '각지게']]),
+        pick('fill', '색', [['card', '칸'], ['bg', '바탕'], ['key', '키'], ['slot', '홈']])],
+      render: (p, it) => {
+        const hs = list(p.heights).map(h => Math.max(8, Math.min(2000, parseInt(h, 10) || 0))).filter(Boolean);
+        const big = (it.w || 358) >= 200 ? '' : '--a3-section-r:12px;';
+        return `<div class="a3-sections${p.round === 'both' ? ' a3-sections--both' : p.round === 'square' ? ' a3-sections--square' : ''}" style="${big}width:${it.w || 358}px">${(hs.length ? hs : [160]).map(h => `<div class="a3-section" style="height:${h}px;padding:0;background:var(--a3-${safe(p.fill) || 'card'})"></div>`).join('')}</div>`;
+      },
     },
     nav: {
       name: '사이드바', wide: true, tall: true,
@@ -208,7 +220,7 @@
     ['입력', ['field', 'search']],
     ['고르기', ['select', 'segment', 'chip']],
     ['표시', ['badge', 'toast', 'dialog']],
-    ['배치', ['heading', 'text', 'icon', 'box', 'nav']],
+    ['배치', ['heading', 'text', 'icon', 'sections', 'box', 'nav']],
   ];
 
   /* ───────── 문서 ───────── */
@@ -220,9 +232,7 @@
     phone: () => ({
       theme: 'dark',
       items: [
-        make('box', 16, 104, { radius: 'top' }, { w: 358, h: 152 }),
-        make('box', 16, 264, { radius: 'none' }, { w: 358, h: 140 }),
-        make('box', 16, 412, { radius: 'none' }, { w: 358, h: 160 }),
+        make('sections', 16, 104, { heights: '152, 140, 160' }, { w: 358 }),
         make('heading', 40, 44, { text: '설정' }),
         make('text', 40, 134, { text: '소리' }),
         make('switch', 259, 123, { label: '', on: true }),
@@ -238,9 +248,7 @@
     pc: () => ({
       theme: 'light',
       items: [
-        make('box', 232, 40, { radius: 'top' }, { w: 1008, h: 216 }),
-        make('box', 232, 264, { radius: 'none' }, { w: 1008, h: 200 }),
-        make('box', 232, 472, { radius: 'none' }, { w: 1008, h: 328 }),
+        make('sections', 232, 40, { heights: '216, 200, 328' }, { w: 1008 }),
         make('nav', 40, 56, { items: '홈, 작업, 설정', icons: 'house, list-check, gear' }),
         make('heading', 268, 72, { text: '오늘 할 일' }),
         make('search', 868, 68, {}, { w: 220 }),

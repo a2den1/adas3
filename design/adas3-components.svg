@@ -134,7 +134,7 @@
   <path transform="translate(1132 2127) rotate(180) scale(0.12) translate(-256 -256)" d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z" fill="#FFFFFF"/>
   <rect x="674" y="2298" width="564" height="524" rx="64" fill="#323232"/>
   <rect x="685" y="2287" width="542" height="492" rx="75" fill="#353535" stroke="#707070" stroke-width="22"/>
-  <rect x="723" y="2325" width="466" height="124" rx="47" fill="#D5D2FF" stroke="#8F87FF" stroke-width="14"/>
+  <rect x="716" y="2318" width="480" height="138" rx="54" fill="#D5D2FF"/>
   <text x="766" y="2408.5" font-family="Gmarket Sans TTF" font-weight="500" font-size="64" fill="#000000" xml:space="preserve">항목 1</text>
   <text x="766" y="2554.5" font-family="Gmarket Sans TTF" font-weight="500" font-size="64" fill="#FFFFFF" xml:space="preserve">항목 2</text>
   <text x="766" y="2700.5" font-family="Gmarket Sans TTF" font-weight="500" font-size="64" fill="#FFFFFF" xml:space="preserve">항목 3</text>
@@ -176,10 +176,9 @@
   <rect x="11" y="3301" width="1062" height="622" rx="91" fill="#353535" stroke="#707070" stroke-width="22"/>
   <text x="94" y="3457" font-family="Gmarket Sans TTF" font-weight="700" font-size="76" fill="#FFFFFF" xml:space="preserve">삭제하시겠습니까?</text>
   <text x="94" y="3559.5" font-family="Gmarket Sans TTF" font-weight="500" font-size="52" fill="#B4B4B4" xml:space="preserve">삭제한 항목은 되돌릴 수 없습니다</text>
-  <rect x="105" y="3631" width="408" height="172" rx="63" fill="#353535" stroke="#707070" stroke-width="22"/>
-  <text x="247" y="3738.5" font-family="Gmarket Sans TTF" font-weight="500" font-size="64" fill="#FFFFFF" xml:space="preserve">취소</text>
-  <rect x="560" y="3642" width="430" height="198" rx="52" fill="#514D8B"/>
-  <rect x="571" y="3631" width="408" height="172" rx="63" fill="#8F87FF" stroke="#D5D2FF" stroke-width="22"/>
-  <text x="713" y="3738.5" font-family="Gmarket Sans TTF" font-weight="500" font-size="64" fill="#FFFFFF" xml:space="preserve">삭제</text>
+  <rect x="105" y="3657" width="408" height="172" rx="63" fill="#353535" stroke="#707070" stroke-width="22"/>
+  <text x="247" y="3764.5" font-family="Gmarket Sans TTF" font-weight="500" font-size="64" fill="#FFFFFF" xml:space="preserve">취소</text>
+  <rect x="571" y="3657" width="408" height="172" rx="63" fill="#8F87FF" stroke="#D5D2FF" stroke-width="22"/>
+  <text x="713" y="3764.5" font-family="Gmarket Sans TTF" font-weight="500" font-size="64" fill="#FFFFFF" xml:space="preserve">삭제</text>
 </g>
 </svg>

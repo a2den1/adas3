@@ -39,6 +39,12 @@
 </a3-segment>
 
 <a3-slider value="62" aria-label="밝기"></a3-slider>
+
+<div class="a3-sections">
+  <section class="a3-section">첫 칸은 위 모서리가 둥급니다</section>
+  <section class="a3-section">8px 간격으로 쌓입니다</section>
+</div>
+
 <a3-spinner></a3-spinner>
 ```
 

@@ -423,5 +423,5 @@
     document.documentElement.setAttribute('data-a3-theme', name === 'light' ? 'light' : 'dark');
   }
 
-  window.adas3 = { version: '3.1.0', toast, open, close, setTheme };
+  window.adas3 = { version: '3.2.0', toast, open, close, setTheme };
 })();

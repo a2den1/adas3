@@ -1,4 +1,4 @@
-/* adas3 3.1.0 — 면, 테, 받침으로 이루어진 키캡 UI
+/* adas3 3.2.0 — 면, 테, 받침으로 이루어진 키캡 UI
    아이콘 모양: Font Awesome Free 6.7.2 solid (CC BY 4.0) */
 
 @font-face { font-family: 'Gmarket Sans'; font-weight: 300; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansLight.woff') format('woff'); }
@@ -18,7 +18,8 @@
   --a3-font: 'Gmarket Sans', 'Pretendard', system-ui, sans-serif;
   --a3-nudge: .2em;                               /* 글꼴이 .1em 위로 떠 있어 그만큼 내림 (가운데 정렬에서는 절반만 움직임) */
   --a3-spring: cubic-bezier(.3, 1.35, .5, 1);
-  --a3-press: .09s;
+  --a3-press: .06s;                               /* 누를 때 */
+  --a3-lift: .2s cubic-bezier(.2, .9, .3, 1);     /* 뗄 때 */
 }
 /* 어두운 테마 (기본). data-a3-theme 은 문서 안쪽 요소에도 걸 수 있다 */
 :root, [data-a3-theme="dark"] {
@@ -57,12 +58,14 @@
   margin: 0 0 var(--_d); border: var(--a3-ring) solid var(--_r); border-radius: calc(var(--a3-r) + var(--a3-ring));
   background: var(--_f); color: var(--_i); font: 500 18px/1 var(--a3-font); white-space: nowrap; text-decoration: none;
   box-shadow: 0 calc(var(--_d) - var(--_p)) 0 var(--_b); transform: translateY(var(--_p));
-  transition: transform var(--a3-press) ease-out, box-shadow var(--a3-press) ease-out, background-color .12s, border-color .15s, color .15s;
+  transition: transform var(--a3-lift), box-shadow var(--a3-lift), background-color .12s, border-color .15s, color .15s;
   cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; appearance: none; -webkit-appearance: none; outline: 0;
 }
 /* 면이 내려가도 누른 자리가 버튼 밖으로 나가지 않게 */
 .a3-btn::before { content: ''; position: absolute; inset: calc(-1 * var(--a3-ring) - var(--_d)) calc(-1 * var(--a3-ring)); }
-.a3-btn:active, .a3-btn[aria-pressed="true"], .a3-btn.is-pressed { --_p: max(0px, calc(var(--_d) - 2px)); }
+/* 누르면 면이 받침 위에 그대로 내려앉는다 */
+.a3-btn:active, .a3-btn[aria-pressed="true"], .a3-btn.is-pressed { --_p: var(--_d); }
+.a3-btn:active, .a3-btn.is-pressed { transition: transform var(--a3-press) ease-out, box-shadow var(--a3-press) ease-out, background-color .12s, border-color .15s, color .15s; }
 .a3-btn:focus-visible, .a3-chip:focus-visible, .a3-shape:focus-visible, a3-slider:focus-visible, a3-segment button:focus-visible, a3-nav a:focus-visible { outline: 2px solid var(--a3-text); outline-offset: 3px; }
 .a3-btn--dark { --_f: var(--a3-dark); --_r: var(--a3-dark-ring); --_b: var(--a3-dark-base); --_i: var(--a3-on-dark); }
 .a3-btn--light { --_f: var(--a3-light); --_r: var(--a3-light-ring); --_b: var(--a3-light-base); --_i: var(--a3-on-light); }
@@ -86,10 +89,11 @@
 .a3-shape__base { fill: var(--a3-accent-base); stroke: var(--a3-accent-base); }
 .a3-shape__ring { fill: var(--a3-accent-ring); stroke: var(--a3-accent-ring); }
 .a3-shape__face { fill: var(--a3-accent); stroke: var(--a3-accent); }
-.a3-shape__top { transform: translateY(var(--_p)); transition: transform var(--a3-press) ease-out; }
-.a3-shape:active { --_p: 5px; }
+.a3-shape__top { transform: translateY(var(--_p)); transition: transform var(--a3-lift); }
+.a3-shape:active { --_p: 6.5px; }
+.a3-shape:active .a3-shape__top { transition: transform var(--a3-press) ease-out; }
 .a3-shape .a3-btn { pointer-events: none; }
-.a3-shape:active .a3-btn { --_p: calc(var(--_d) - 2px); }
+.a3-shape:active .a3-btn { --_p: var(--_d); }
 
 /* ───────── 스위치 ───────── */
 .a3-switch {
@@ -183,7 +187,7 @@ a3-select[open] .a3-select__trigger .a3-icon { rotate: 180deg; }
   transition: opacity .12s ease-in, transform .12s ease-in, visibility 0s .12s;
 }
 a3-select[open] .a3-select__panel { visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition: opacity .14s ease-out, transform .24s cubic-bezier(.2, .9, .3, 1); }
-.a3-select__pill { position: absolute; left: 5px; right: 5px; top: 5px; height: 35px; box-sizing: border-box; border: 4px solid var(--a3-sel-ring); border-radius: 14px; background: var(--a3-sel); transform: translateY(var(--_y, 0px)); }
+.a3-select__pill { position: absolute; left: 5px; right: 5px; top: 5px; height: 35px; border-radius: 14px; background: var(--a3-sel); transform: translateY(var(--_y, 0px)); }
 a3-select[open] .a3-select__pill { transition: transform .24s cubic-bezier(.2, .9, .3, 1); }
 .a3-select__panel a3-option { position: relative; display: flex; align-items: center; height: 35px; margin-bottom: 2px; padding: var(--a3-nudge) 13px 0; box-sizing: border-box; border-radius: 14px; font: 500 16px/1 var(--a3-font); white-space: nowrap; cursor: pointer; transition: color .15s, background-color .15s; }
 .a3-select__panel a3-option:last-child { margin-bottom: 0; }
@@ -224,11 +228,22 @@ span.a3-chip { cursor: default; }
 .a3-dialog.is-closing::backdrop { animation: a3-fade-in .16s reverse forwards; }
 .a3-dialog h3 { margin: 4px 0 0; font: 700 19px/1.3 var(--a3-font); }
 .a3-dialog p { margin: 8px 0 0; color: var(--a3-sub); font-size: 13px; }
-.a3-dialog__actions { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: start; gap: 9px; margin-top: 22px; }
-.a3-dialog__actions .a3-btn { --a3-h: 38px; --a3-r: 13px; --a3-depth: 6px; min-width: 0; font-size: 16px; }
+.a3-dialog__actions { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: start; gap: 9px; margin-top: 30px; }
+.a3-dialog__actions .a3-btn { --a3-h: 38px; --a3-r: 13px; --_d: 0px; min-width: 0; font-size: 16px; }
+.a3-dialog__actions .a3-btn:active { background: color-mix(in srgb, var(--_f) 82%, var(--_i)); }
 @keyframes a3-dialog-in { from { opacity: 0; transform: translateY(14px); } }
 @keyframes a3-dialog-out { to { opacity: 0; transform: translateY(8px); filter: blur(4px); } }
 @keyframes a3-fade-in { from { opacity: 0; } }
+
+/* ───────── 섹션 ───────── */
+/* 화면을 나누는 바탕 칸. 8px 간격으로 쌓고, 첫 칸만 위 모서리가 둥글다 */
+.a3-sections { --a3-section-r: 40px; display: flex; flex-direction: column; gap: 8px; }
+.a3-section { box-sizing: border-box; padding: 30px 34px 36px; background: var(--a3-card); color: var(--a3-text); }
+.a3-sections > .a3-section:first-child { border-radius: var(--a3-section-r) var(--a3-section-r) 0 0; }
+.a3-sections--both > .a3-section:last-child { border-bottom-left-radius: var(--a3-section-r); border-bottom-right-radius: var(--a3-section-r); }
+.a3-sections--both > .a3-section:only-child { border-radius: var(--a3-section-r); }
+.a3-sections--square > .a3-section:first-child { border-radius: 0; }
+.a3-section__title { margin: 0 0 24px; color: var(--a3-text); font: 700 22px/1.2 var(--a3-font); }
 
 /* ───────── 사이드바 내비게이션 ───────── */
 a3-nav { position: relative; display: flex; flex-direction: column; gap: 6px; font: 500 18px/1 var(--a3-font); }

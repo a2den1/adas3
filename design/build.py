@@ -275,7 +275,7 @@ it += p_
 for i, lab in enumerate(('항목 1', '항목 2', '항목 3')):
     iy = py + PAD + IR + i * (IH + 2 * IR + 8)
     if i == 0:
-        it += flat(x + PAD + IR, iy, DW - 2 * (PAD + IR), IH, SEL, r=40, ring=IR)
+        it.append(rect(x + PAD, iy - IR, DW - 2 * PAD, IH + 2 * IR, 40 + IR, SEL['face']))
     it.append(text(lab, x + PAD + IR + 36, iy + IH / 2, 64, '#000000' if i == 0 else '#FFFFFF'))
 add('드롭다운 (펼침)', x, y, it)
 x += DW + 44 + 110
@@ -320,10 +320,10 @@ it, fy = key(x, y, MW, MH, DARK, r=80, depth=0)
 it.append(text('삭제하시겠습니까?', x + 72, fy + 120, 76, '#FFFFFF', w='B'))
 it.append(text('삭제한 항목은 되돌릴 수 없습니다', x + 72, fy + 230, 52, '#B4B4B4'))
 BW, BH = (MW - 144 - 36 - 88) / 2, 150
-by = fy + MH - 72 - 26 - RING - BH
+by = fy + MH - 72 - RING - BH
 for i, (tone, lab) in enumerate(((DARK, '취소'), (ACC, '삭제'))):
     bx = x + 72 + RING + i * (BW + 44 + 36)
-    k_, kfy = key(bx, by, BW, BH, tone, r=52, depth=26 if i else 0)
+    k_, kfy = key(bx, by, BW, BH, tone, r=52, depth=0)
     it += k_
     it.append(text(lab, bx + BW / 2, kfy + BH / 2, 64, tone['ink'], anchor='c'))
 add('대화상자', x, y, it)

@@ -22,10 +22,18 @@
   .side .foot .a3-btn { font-size: 15px; gap: 8px; padding-left: 13px; padding-right: 14px; }
   .side .foot .a3-btn i { font-size: 13px; margin-top: calc(-1 * var(--a3-nudge)); }
   .side .a3-label { margin: 0 0 0 -13px; }
-  .cards { display: flex; flex-direction: column; gap: 8px; padding-bottom: 130px; }
-  .card { padding: 30px 34px 36px; background: var(--a3-card); scroll-margin-top: 39px; }
-  .card:first-child { border-radius: 40px 40px 0 0; }
-  .card h2 { margin: 0 0 24px; font: 700 22px/1.2 var(--a3-font); }
+  .cards { padding-bottom: 130px; }
+  .card { scroll-margin-top: 39px; }
+  .screen { position: relative; box-sizing: border-box; width: 100%; max-width: 360px; padding: 16px 16px 0; border-radius: 28px; background: var(--a3-bg); overflow: hidden; }
+  .screen::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 36px; background: linear-gradient(color-mix(in srgb, var(--a3-bg) 0%, transparent), var(--a3-bg)); pointer-events: none; }
+  .screen .a3-sections { --a3-section-r: 24px; }
+  .screen .a3-section { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; }
+  .screen .a3-section:first-child { padding-top: 22px; }
+  .screen .a3-section:last-child { padding-bottom: 24px; }
+  .screen .a3-label, .screen .sub { font-size: 16px; }
+  .screen .sub { padding-top: var(--a3-nudge); color: var(--a3-sub); font-weight: 500; }
+  .screen a3-slider { width: 100%; }
+  .screen .a3-section.col { flex-direction: column; align-items: stretch; gap: 14px; }
   .row { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 24px; }
   .row--top { align-items: flex-start; }
   .row + .row { margin-top: 30px; }
@@ -43,9 +51,8 @@
     .side .foot { flex-direction: row; align-items: center; gap: 10px; margin: 0; }
     .side .a3-label { margin: 0 0 0 2px; }
     .side .a3-label > span { display: none; }
-    .cards { padding: 0 0 110px; }
+    .cards { --a3-section-r: 28px; padding: 0 0 110px; }
     .card { padding: 24px 18px 28px; scroll-margin-top: 76px; }
-    .card:first-child { border-radius: 28px 28px 0 0; }
     .row { gap: 20px 18px; }
   }
 </style>
@@ -68,6 +75,7 @@
       <a href="#input"><i class="fa-solid fa-keyboard"></i>입력</a>
       <a href="#pick"><i class="fa-solid fa-list-ul"></i>고르기</a>
       <a href="#show"><i class="fa-solid fa-bell"></i>표시</a>
+      <a href="#layout"><i class="fa-solid fa-layer-group"></i>배치</a>
     </a3-nav>
     <div class="foot">
       <a class="a3-btn a3-btn--key a3-btn--sm" href="editor.html"><i class="fa-solid fa-pen-ruler"></i>에디터</a>
@@ -75,9 +83,9 @@
     </div>
   </aside>
 
-  <main class="cards">
-    <section class="card" id="buttons">
-      <h2>버튼</h2>
+  <main class="cards a3-sections">
+    <section class="card a3-section" id="buttons">
+      <h2 class="a3-section__title">버튼</h2>
       <div class="row row--top">
         <button class="a3-btn">확인</button>
         <button class="a3-btn a3-btn--dark">취소</button>
@@ -109,8 +117,8 @@
       </div>
     </section>
 
-    <section class="card" id="choice">
-      <h2>선택</h2>
+    <section class="card a3-section" id="choice">
+      <h2 class="a3-section__title">선택</h2>
       <div class="row">
         <label class="a3-label"><input type="checkbox" class="a3-switch"><span>소리</span></label>
         <label class="a3-label"><input type="checkbox" class="a3-switch" checked><span>진동</span></label>
@@ -126,8 +134,8 @@
       </div>
     </section>
 
-    <section class="card" id="value">
-      <h2>값</h2>
+    <section class="card a3-section" id="value">
+      <h2 class="a3-section__title">값</h2>
       <div class="row">
         <a3-slider id="slider" value="62" aria-label="밝기"></a3-slider>
         <div class="a3-progress" id="progress" style="--value: 62" role="progressbar" aria-label="진행" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"></div>
@@ -143,8 +151,8 @@
       </div>
     </section>
 
-    <section class="card" id="input">
-      <h2>입력</h2>
+    <section class="card a3-section" id="input">
+      <h2 class="a3-section__title">입력</h2>
       <div class="row">
         <label class="a3-field"><input type="text" placeholder="이름" aria-label="이름"></label>
         <label class="a3-field"><input type="text" value="홍길동" aria-label="이름"></label>
@@ -152,8 +160,8 @@
       </div>
     </section>
 
-    <section class="card" id="pick">
-      <h2>고르기</h2>
+    <section class="card a3-section" id="pick">
+      <h2 class="a3-section__title">고르기</h2>
       <div class="row">
         <a3-select value="1" aria-label="항목">
           <a3-option value="1">항목 1</a3-option>
@@ -174,8 +182,8 @@
       </div>
     </section>
 
-    <section class="card" id="show">
-      <h2>표시</h2>
+    <section class="card a3-section" id="show">
+      <h2 class="a3-section__title">표시</h2>
       <div class="row">
         <span class="a3-badge">3</span>
         <span class="a3-badge">12</span>
@@ -184,6 +192,17 @@
       <div class="row">
         <button class="a3-btn a3-btn--key" id="toast">알림 띄우기</button>
         <button class="a3-btn a3-btn--key" data-a3-open="confirm">대화상자 열기</button>
+      </div>
+    </section>
+
+    <section class="card a3-section" id="layout">
+      <h2 class="a3-section__title">배치</h2>
+      <div class="screen">
+        <div class="a3-sections">
+          <div class="a3-section"><label class="a3-label"><span>소리</span></label><input type="checkbox" class="a3-switch" checked aria-label="소리"></div>
+          <div class="a3-section col"><span class="sub">밝기</span><a3-slider value="62" aria-label="밝기"></a3-slider></div>
+          <div class="a3-section"><span class="sub">글자 크기</span><a3-stepper value="2" min="1" max="5" aria-label="글자 크기"></a3-stepper></div>
+        </div>
       </div>
     </section>
   </main>
